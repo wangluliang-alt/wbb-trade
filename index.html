@@ -293,14 +293,14 @@
 }
 #calendarPage .day.wbb-macro-highlight .amount{z-index:3}
 </style><style id="wbb-december-2026">
-#calendarPage .panel.wbb-december{background:#09235d!important;border:1px solid #173d86!important;overflow:hidden;position:relative;isolation:isolate}
+#calendarPage .panel.wbb-december{background:#e94d58!important;border:1px solid #d9414e!important;overflow:hidden;position:relative;isolation:isolate}
 #calendarPage .wbb-december .monthbar,#calendarPage .wbb-december .arrow,#calendarPage .wbb-december .week{color:#fff!important}
 #calendarPage .wbb-december .monthbar{background:transparent!important}
 #calendarPage .wbb-december .wbb-dec-header{margin:0 -12px 8px;line-height:0}
 #calendarPage .wbb-december .wbb-dec-header img{display:block;width:100%;height:auto}
 #calendarPage .wbb-december .days{position:relative;isolation:isolate}
-#calendarPage .wbb-december .days::before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:linear-gradient(#09235d99,#09235d99),url("./Merry%20Luckin%E2%80%99%20Polka%20Dot%20Christmas-1.png") center / 100% 100% no-repeat;pointer-events:none}
-#calendarPage .wbb-december .day{color:white!important;background:transparent;text-shadow:0 1px 4px #001238,0 0 5px #001238}
+#calendarPage .wbb-december .days::before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:url("./Pastel%20Red%20Pixel%20Christmas%20Frame.png") center / 100% 100% no-repeat;pointer-events:none}
+#calendarPage .wbb-december .day{color:#fff!important;background:transparent;text-shadow:0 1px 4px #8d2430,0 0 5px #8d2430}
 #calendarPage .wbb-december .day.selected{background:#ffffff30!important}
 #calendarPage .wbb-december .day.selected:after{background:#ffda58}
 #calendarPage .wbb-december .day.wbb-macro-highlight .date-number,#calendarPage .wbb-december .wbb-macro-label{text-shadow:none}
@@ -339,7 +339,7 @@ function wbbNovemberTheme(){
  const december=view.getFullYear()===2026&&view.getMonth()===11;
  panel.classList.toggle('wbb-december',december);
  let decHeader=panel.querySelector('.wbb-dec-header');
- if(december&&!decHeader){decHeader=document.createElement('div');decHeader.className='wbb-dec-header';decHeader.innerHTML='<img src="./Festive%20December%202026%20Paper-Cut%20Banner-1.png" alt="December 2026 Christmas banner">';panel.querySelector('.monthbar').after(decHeader)}
+ if(december&&!decHeader){decHeader=document.createElement('div');decHeader.className='wbb-dec-header';decHeader.innerHTML='<img src="./Puffy%20Merry%20Xmas%20Winter%20Scene.png" alt="December 2026 Christmas banner">';panel.querySelector('.monthbar').after(decHeader)}
  else if(!december&&decHeader)decHeader.remove();
 
  let header=panel.querySelector('.wbb-ginger-header');
