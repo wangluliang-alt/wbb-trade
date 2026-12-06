@@ -8,10 +8,16 @@
   "theme_color": "#f1f1f5",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./wbb-sprout.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./wbb-sprout.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
