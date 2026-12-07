@@ -628,7 +628,8 @@ renderAll();
   }
   async function init(){
     if(!window.supabase?.createClient){showGate('Could not load the cloud library. Check your internet connection and reload.');return;}
-    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:window.localStorage}});
+    window.wbbTradeCloudClient=client;
     document.getElementById('cloudLogin').onclick=async()=>{
       const email=document.getElementById('cloudEmail').value.trim();
       const password=document.getElementById('cloudPassword').value;
@@ -688,7 +689,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script><script id="snapshot-feature">
 (()=>{
  const $=id=>document.getElementById(id), bucket='daily-market-snapshots';
- const sb=window.supabase.createClient('https://rohkuirrvizmcztdhpua.supabase.co','sb_publishable_hph18eKVnTQQeq7GJYVDaQ_3epZRF9c');
+ const sb=window.wbbTradeCloudClient;
+ if(!sb)return;
  let currentUser=null, dates=[], paths=new Map(), currentDate='', activeDate='', generation=0, lightbox=null, busy=false;
  const dateFromApp=()=>typeof selected==='string'?selected:new Date().toLocaleDateString('en-CA');
  const pathFor=(uid,date,ext)=>`${uid}/${date}.${ext}`;
