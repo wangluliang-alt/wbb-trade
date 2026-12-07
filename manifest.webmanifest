@@ -8,22 +8,10 @@
   "theme_color": "#f1f1f5",
   "icons": [
     {
-      "src": "./sprout-180.png",
-      "sizes": "180x180",
+      "src": "./pink-flowers-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./wbb-sprout.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./wbb-sprout.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
     }
   ]
 }
