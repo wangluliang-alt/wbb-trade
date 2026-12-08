@@ -659,7 +659,7 @@ renderAll();
     if(sessionError){showGate(sessionError.message);return;}
     await loadAccount(data.session);
     client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){user=null;window.cloudSave=null;state=defaultState();renderAll();showGate();}});
-    document.getElementById('cloudSignOut').onclick=async()=>{if(user&&confirm('Sign out of WBB Trade Calendar?')){await queue.catch(()=>{});await client.auth.signOut();}};
+    document.getElementById('cloudSignOut').onclick=async()=>{if(user&&confirm('Sign out of WBB Trade Calendar?')){await queue.catch(()=>{});await client.auth.signOut({scope:'local'});}};
     status.title='Cloud status / sign out';
   }
   init().catch(e=>showGate(e.message));
