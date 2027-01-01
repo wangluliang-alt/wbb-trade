@@ -1,17 +1,17 @@
 /* WBB Trade Goal — scoped presentation, inherits the existing appearance settings. */
 #statsPage .goal-tabs{display:flex;gap:4px;border-bottom:1px solid color-mix(in srgb,var(--muted,#738093) 25%,transparent);margin:0 8px 15px}
 #statsPage .goal-tabs button{flex:1;background:transparent;color:var(--muted,#667085);border:0;border-radius:0;padding:12px 4px;border-bottom:3px solid transparent;font-size:1em;font-weight:650}
-#statsPage .goal-tabs button[aria-selected=true]{color:var(--ink,#223449);border-bottom-color:var(--accent,#536075)}
+#statsPage .goal-tabs button[aria-selected=true]{color:var(--ink,#223449);border-bottom-color:var(--goal-accent,#536075)}
 #statsPage.goal-active>.section{display:none!important}
 #statsPage.goal-active.wbb-perf-november::before{display:none}
 #statsPage.goal-active.wbb-perf-november h1{display:block!important}
 #goalPanel[hidden],#goalPanel [hidden]{display:none!important}
-#goalPanel{--goal-blue:var(--accent,#536075);--goal-green:#28865b;--goal-muted:#687588;--goal-surface:var(--performance-box,#f4f5f7);padding:0 8px;color:var(--ink,#28384a);font-size:calc(20px * var(--wbb-font-scale,1));font-variant-numeric:tabular-nums}
-:root[data-wbb-mode=dark] #goalPanel{--goal-blue:var(--accent,#82b6ff);--goal-green:#65cb93;--goal-muted:#b0bfd2}
+#goalPanel{--goal-blue:var(--goal-accent,#536075);--goal-green:#28865b;--goal-muted:#687588;--goal-surface:var(--performance-box,#f4f5f7);padding:0 8px;color:var(--ink,#28384a);font-size:calc(20px * var(--wbb-font-scale,1));font-variant-numeric:tabular-nums}
+:root[data-wbb-mode=dark] #goalPanel{--goal-blue:var(--goal-accent,#82b6ff);--goal-green:#65cb93;--goal-muted:#b0bfd2}
 #goalPanel .goal-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #goalPicker{width:100%;min-width:0;font:inherit;color:inherit;background:var(--goal-surface);border:1px solid #73809335;border-radius:10px;padding:10px}
 #goalPanel button,#goalDialog button{font:inherit;border-radius:9px;padding:9px 14px;border:1px solid #73809340;background:transparent;color:inherit}
-#goalPanel #goalNew,#goalDialog button[type=submit]{background:var(--accent,#536075);color:white;border-color:var(--accent,#536075)}
+#goalPanel #goalNew,#goalDialog button[type=submit]{background:var(--goal-accent,#536075);color:white;border-color:var(--goal-accent,#536075)}
 #goalPanel .goal-dates{color:var(--goal-muted);font-size:.95em;margin:12px 0}
 #goalPanel .goal-block{padding:16px 0;border-top:1px solid #73809330}
 #goalPanel .goal-progress-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
