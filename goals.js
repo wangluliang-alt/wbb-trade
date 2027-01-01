@@ -108,6 +108,7 @@
     for(const [id,format] of [['goalMoneyScale',m=>m.amount===null?'—':smallMoney(m.amount)+(m.partial?'*':'')],['goalTimeScale',m=>short(m.date)]]){
       $(id).replaceChildren(...marks.map(m=>{const span=document.createElement('span');span.textContent=format(m);return span}));
     }
+    const targetLabel=document.createElement('span');targetLabel.className='goal-target-marker';targetLabel.textContent='◀ Target '+smallMoney(g.target);targetLabel.title=money(g.target);plot.append(targetLabel);
     plot.setAttribute('aria-label',marks.map(m=>short(m.date)+': '+(m.amount===null?'Upcoming':money(m.amount))).join('; '));
     $('goalCheckpointNote').textContent='Cumulative actual P&L · green line = target'+(marks.some(m=>m.partial)?' · * period to date':'');
     $('goalRing').style.setProperty('--goal-fill',fill+'%');

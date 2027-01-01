@@ -58,3 +58,7 @@
 #goalPanel .goal-block{padding:13px 0}
 
 #goalProgressTrack{height:100px;display:flex;gap:0;border-radius:5px;overflow:hidden}#goalProgressTrack::after{inset:auto;top:var(--target);left:0;right:0;height:2px;background:var(--goal-green);z-index:2}#goalProgressTrack::before{content:'';position:absolute;top:var(--zero);left:0;right:0;border-top:1px solid var(--goal-muted);z-index:1;pointer-events:none}.goal-checkpoint{position:relative;flex:1;min-width:0;border-right:1px solid #73809325}.goal-checkpoint:last-child{border:0}.goal-checkpoint-bar{position:absolute;left:12%;right:12%;background:var(--goal-blue);border-radius:3px}.goal-checkpoint-bar.negative{background:var(--loss,#bd4350)}.goal-checkpoint-bar.partial{opacity:.65}#goalPanel #goalMoneyScale,#goalPanel #goalTimeScale{display:flex;gap:0}#goalMoneyScale span,#goalTimeScale span{flex:1;text-align:center;min-width:0}#goalCheckpointNote{font-size:.65em;color:var(--goal-muted);margin:7px 0 0;text-align:center}
+
+/* High-contrast goal threshold */
+#goalProgressTrack::after{height:3px;background:#17643e;box-shadow:0 0 0 1px #ffffffb0;top:clamp(1px,var(--target),calc(100% - 3px));z-index:3}
+#goalProgressTrack .goal-target-marker{position:absolute;right:3px;top:clamp(12px,var(--target),calc(100% - 12px));transform:translateY(-50%);z-index:4;background:#17643e;color:#fff;border:1px solid #fff;border-radius:4px;padding:2px 5px;font-size:11px;font-weight:650;line-height:1.2;white-space:nowrap;pointer-events:none}
