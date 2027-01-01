@@ -42,7 +42,18 @@
     const {name,period,start,end,target}=old,p=progress(old,entries,asOf);
     return {...old,...fields,revisions:[...(old.revisions||[]),{name,period,start,end,target,changedOn:asOf,amount:p.amount,percent:p.percent}]};
   }
-  const api={today,range,daily,metrics,progress,validGoal,revise};
+  function checkpoints(goal,points,asOf){
+    const span=Math.round((+date(goal.end)- +date(goal.start))/86400000),count=Math.max(1,Math.min(4,span+1));
+    const through=points.length&&points.at(-1).date>asOf?points.at(-1).date:asOf;
+    return Array.from({length:count},(_,i)=>{
+      const end=add(goal.start,Math.ceil((span+1)*(i+1)/count)-1);
+      const observed=end<=through,partial=!observed&&add(goal.start,Math.ceil((span+1)*i/count))<=through;
+      const cutoff=observed?end:through;
+      const point=points.filter(p=>p.date<=cutoff).at(-1);
+      return {date:end,amount:observed||partial?(point?.amount??0):null,partial};
+    });
+  }
+  const api={today,range,daily,metrics,progress,validGoal,revise,checkpoints};
   if(typeof module!=='undefined')module.exports=api;
   if(!root.document)return;
   root.WBBGoal=api;
@@ -84,14 +95,21 @@
     picker.hidden=!g;$('goalEdit').hidden=!g;$('goalEmpty').hidden=!!g;$('goalDashboard').hidden=!g;
     if(!g)return;
     const p=progress(g,state.entries,now),fill=Math.min(100,Math.max(0,p.percent));
-    const marks=ticks(g);
-    for(const [id,format] of [['goalMoneyScale',m=>smallMoney(m.amount)],['goalTimeScale',m=>short(m.date)]]){
+    $('goalPercent').textContent=pct(p.percent);
+    const marks=checkpoints(g,p.points,now),values=marks.filter(m=>m.amount!==null).map(m=>m.amount),lo=Math.min(0,...values),hi=Math.max(g.target,...values),span=hi-lo;
+    const plot=$('goalProgressTrack');plot.style.setProperty('--zero',100*hi/span+'%');plot.style.setProperty('--target',100*(hi-g.target)/span+'%');
+    plot.replaceChildren(...marks.map(m=>{
+      const cell=document.createElement('div');cell.className='goal-checkpoint';
+      const bar=document.createElement('div');bar.className='goal-checkpoint-bar'+(m.amount<0?' negative':'')+(m.partial?' partial':'');
+      if(m.amount!==null){bar.style.top=100*(hi-Math.max(0,m.amount))/span+'%';bar.style.height=100*Math.abs(m.amount)/span+'%';cell.append(bar)}
+      cell.title=short(m.date)+': '+(m.amount===null?'Upcoming':money(m.amount)+(m.partial?' so far':''));
+      return cell;
+    }));
+    for(const [id,format] of [['goalMoneyScale',m=>m.amount===null?'—':smallMoney(m.amount)+(m.partial?'*':'')],['goalTimeScale',m=>short(m.date)]]){
       $(id).replaceChildren(...marks.map(m=>{const span=document.createElement('span');span.textContent=format(m);return span}));
     }
-    $('goalProgressTrack').style.setProperty('--goal-grid-step',100/(marks.length-1)+'%');
-    $('goalPercent').textContent=pct(p.percent);
-    $('goalProgress').style.width=fill+'%';
-    $('goalProgressTrack').setAttribute('aria-valuenow',String(fill));$('goalProgressTrack').setAttribute('aria-valuetext',pct(p.percent));
+    plot.setAttribute('aria-label',marks.map(m=>short(m.date)+': '+(m.amount===null?'Upcoming':money(m.amount))).join('; '));
+    $('goalCheckpointNote').textContent='Cumulative actual P&L · green line = target'+(marks.some(m=>m.partial)?' · * period to date':'');
     $('goalRing').style.setProperty('--goal-fill',fill+'%');
     $('goalAmount').textContent=money(p.amount);$('goalAmount').classList.toggle('goal-negative',p.amount<0);
     $('goalTarget').textContent=smallMoney(g.target);$('goalTarget').title=money(g.target);

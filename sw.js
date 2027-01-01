@@ -1,5 +1,5 @@
-const CACHE='wbb-trade-2027.01.02.8';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./pink-flowers-192.png','./january-2027-sky.webp','./january-2027-field.webp','./goals.js?v=2027.01.02.5','./goals.css?v=2027.01.02.5'];
+const CACHE='wbb-trade-2027.01.02.9';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./pink-flowers-192.png','./january-2027-sky.webp','./january-2027-field.webp','./goals.js?v=2027.01.02.9','./goals.css?v=2027.01.02.9'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('wbb-trade-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||u.searchParams.has('_check'))return;const page=e.request.mode==='navigate';e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,page?{cache:'no-store'}:undefined);if(r.ok){try{await c.put(e.request,r.clone())}catch{}}return r}catch(err){const cached=await c.match(e.request)||(page?await c.match('./index.html'):null);if(cached)return cached;throw err}})())});
