@@ -4,7 +4,7 @@
   const dateKey=d=>d.toISOString().slice(0,10);
   const date=d=>new Date(d+'T12:00:00Z');
   const add=(d,n)=>{const v=date(d);v.setUTCDate(v.getUTCDate()+n);return dateKey(v)};
-  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`};
   const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(+date(s))&&dateKey(date(s))===s;
   function range(period,anchor){
     const d=date(anchor),y=d.getUTCFullYear(),m=d.getUTCMonth();
@@ -29,7 +29,8 @@
     return {longWin,longLoss,average:days.length?total/days.length:null,winRate:days.length?wins/days.length*100:null};
   }
   function progress(goal,entries,asOf=today()){
-    const cutoff=goal.end<asOf?goal.end:asOf;
+    // Calendar records are actual inputs, not forecasts. Match the entire selected goal period.
+    const cutoff=goal.end;
     const days=daily(entries,goal.start,cutoff);let amount=0;
     const points=days.map(d=>({date:d.date,amount:amount+=d.amount}));
     return {amount,percent:amount/goal.target*100,remaining:Math.max(0,goal.target-amount),points,cutoff,status:asOf>goal.end?'Period ended':asOf<goal.start?'Upcoming':'Current'};
