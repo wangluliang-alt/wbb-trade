@@ -46,3 +46,13 @@
 #goalDialog .goal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:15px}
 #goalError{color:var(--loss,#bd4350);font-size:.9em}
 @media(max-width:360px){#goalPanel .goal-summary{gap:3px}#goalPanel{padding:0 3px}#goalRing{padding:5px}}
+
+/* Time-based goal dashboard */
+#goalPanel .goal-bottom-actions{margin:18px 0 8px;padding-top:12px;border-top:1px solid #73809330}
+#goalPanel .goal-money-scale{margin:0 0 6px}
+#goalPanel .goal-scale{font-size:.67em;gap:2px;white-space:nowrap}
+#goalProgressTrack{height:72px;position:relative;background:color-mix(in srgb,var(--goal-muted) 7%,var(--goal-surface));border-color:#73809335}
+#goalProgressTrack::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--goal-grid-step,25%) - 1px),#73809345 calc(var(--goal-grid-step,25%) - 1px),#73809345 var(--goal-grid-step,25%))}
+#goalRing{max-width:195px;background:conic-gradient(var(--goal-blue) var(--goal-fill,0%),color-mix(in srgb,var(--goal-muted) 20%,var(--goal-surface)) 0)}
+#goalPanel .goal-pace-legend::before{height:0;border-top:2px dashed var(--goal-blue);background:none}
+#goalPanel .goal-block{padding:13px 0}
