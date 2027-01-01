@@ -57,11 +57,11 @@
     const canvas=$('goalChart'),ctx=canvas.getContext('2d'),width=Math.max(240,canvas.clientWidth),height=220;
     const pixel=window.devicePixelRatio||1;canvas.width=width*pixel;canvas.height=height*pixel;ctx.scale(pixel,pixel);
     const palette=getComputedStyle($('goalPanel')),muted=palette.getPropertyValue('--goal-muted').trim(),blue=palette.getPropertyValue('--goal-blue').trim(),green=palette.getPropertyValue('--goal-green').trim();
-    const top=16,bottom=height-30,left=57,right=width-12;
+    const top=16,bottom=height-30,left=69,right=width-12;
     const v=[0,g.target,...p.points.map(x=>x.amount)],min=Math.min(...v),max=Math.max(...v),pad=(max-min)*.08;
     const lo=min-pad,hi=max+pad;
     const duration=Math.max(1,+date(g.end)- +date(g.start)),x=d=>left+(right-left)*(+date(d)- +date(g.start))/duration,y=n=>bottom-(bottom-top)*(n-lo)/(hi-lo);
-    ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';
+    ctx.font='13.2px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';
     for(let i=0;i<=4;i++){const n=min+(max-min)*i/4,yy=y(n);ctx.fillStyle=muted;ctx.fillText(smallMoney(n),left-7,yy);ctx.strokeStyle=muted;ctx.globalAlpha=.18;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.globalAlpha=1}
     ctx.strokeStyle=green;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,y(g.target));ctx.lineTo(right,y(g.target));ctx.stroke();
     ctx.strokeStyle=blue;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.beginPath();
